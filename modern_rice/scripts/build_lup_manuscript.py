@@ -56,6 +56,7 @@ assert abs(inc / 1e6 - sm["incumbent_Mha"]) < 0.01
 def f0(x): return f"{x:,.0f}"
 def f1(x): return f"{x:,.1f}"
 def f2(x): return f"{x:,.2f}"
+def f3(x): return f"{x:,.3f}"
 def c(T, col): return float(cur.loc[T, col])
 def a(T, tst): return float(al[(al.threshold_gdd10 == T) & (al.test == tst)].iloc[0]["rice_omitted_pct"])
 def strow(dom, code): return st[(st.domain == dom) & (st.comparison.str.startswith(code + " "))].iloc[0]
@@ -110,13 +111,18 @@ N = dict(
     de_750=f1(c(750, "germany_cropland_pass_pct")),
     de_767=f1(c(767, "germany_cropland_pass_pct")),
     de_832=f1(c(832, "germany_cropland_pass_pct")),
+    de_P50=f1(c(cal["hokkaido_P50_pipeline"], "germany_cropland_pass_pct")),
     de_900=f1(c(900, "germany_cropland_pass_pct")),
+    de_903=f1(c(903, "germany_cropland_pass_pct")),
     de_drop_pp=f1(c(TS, "germany_cropland_pass_pct") - c(900, "germany_cropland_pass_pct")),
-    de_step1_pp=f1(c(832, "germany_cropland_pass_pct") - c(900, "germany_cropland_pass_pct")),
+    de_step1_pp=f1(c(832, "germany_cropland_pass_pct") - c(903, "germany_cropland_pass_pct")),
     de_step2_pp=f1(c(767, "germany_cropland_pass_pct") - c(832, "germany_cropland_pass_pct")),
     de_step3_pp=f1(c(750, "germany_cropland_pass_pct") - c(767, "germany_cropland_pass_pct")),
     de_step4_pp=f1(c(TS, "germany_cropland_pass_pct") - c(750, "germany_cropland_pass_pct")),
     de_res_pp=f1((rs.germany_pass_pct - g5de).abs().max()),
+    de_res_span_pp=f1(rs.germany_pass_pct.max() - rs.germany_pass_pct.min()),
+    de_res_25=f1(float(rs[rs.surface_resolution == "2.5m"].germany_pass_pct.iloc[0])),
+    de_res_10=f1(float(rs[rs.surface_resolution == "10m"].germany_pass_pct.iloc[0])),
     rice_kha=f1(sm["rice_mapped_ha"] / 1e3),
     rice_cells=f0(sm["rice_cells"]),
     rice_no_inc_ha=f1(sm["rice_ha_in_cells_without_incumbent"]),
@@ -177,8 +183,8 @@ N = dict(
     rpg_camargue=f0(np.floor(100 * rv.share_area_lon_ge_4p2E_lat_le_43p8N_approx_camargue.min())),
     rpg_p05=f0(rv.gdd10_aw_p05.min()),
     rpg_min_cell=f0(rv.gdd10_min_cell.min()),
-    rpg_om_max=f2(100 * rv[oc].values.max()),
-    rpg_cnt_max=f2(100 * rv[[c_.replace("area", "count_centroid") for c_ in oc]].values.max()),
+    rpg_om_max=f3(100 * rv[oc].values.max()),
+    rpg_cnt_max=f3(100 * rv[[c_.replace("area", "count_centroid") for c_ in oc]].values.max()),
     rpg_T1pct=f0(mx.index[mx < 0.01].max()),
     spam_fr_kha=f1(rsm["rice_ha"] / 1e3),
     spam_fr_cells=f0(rsm["cells"]),
@@ -252,7 +258,7 @@ for idx, key in enumerate(["data", "refs", "align", "stab"], 1):
 
 MAP_DISCLAIMER = " Map lines delineate study areas and do not necessarily depict accepted national boundaries."
 FIGS = {
-    "germany": ("Fig1_GERMANY_CONTROLLED_CONTRAST", f"Controlled decomposition of the German thermal pass share (incumbent arable harvested area, {N['de_inc_Mha']} Mha). (a) Threshold recomputed step by step from the point-derived 2000–2024 daily NASA POWER reference (900 GDD10) to the grid-calibrated Hokkaido 5th-percentile reference (T* = {N['T_star']} GDD10) on the fixed WorldClim 5′ surface. (b) Hokkaido rice-area 5th-percentile reference recalibrated and applied natively at 2.5′, 5′ and 10′."),
+    "germany": ("Fig1_GERMANY_CONTROLLED_CONTRAST", f"Controlled decomposition of the German thermal pass share (incumbent arable harvested area, {N['de_inc_Mha']} Mha). (a) Six-bar threshold decomposition from the unrounded point-derived 2000–2024 daily NASA POWER reference (903 GDD10) through 1981–2000 daily (832), monthly formula (767), co-located WorldClim 5′ cell (750) and Hokkaido rice-area median (P50 = {N['P50']}) to the grid-calibrated Hokkaido 5th-percentile reference (T* = {N['T_star']} GDD10) on the fixed WorldClim 5′ surface. (b) Hokkaido rice-area 5th-percentile reference recalibrated and applied natively at 2.5′, 5′ and 10′."),
     "curve": ("Fig2_THRESHOLD_OMISSION_CURVE", "Continuous thermal threshold sweep on the fixed primary WorldClim 2.1 5′ surface. Blue curves: incumbent arable harvested-area share passing the thermal gate in Europe (40 countries) and Germany. Orange curve: mapped MapSPAM European rice harvested-area share omitted by the gate. Dashed lines mark T* (589 GDD10), the point-derived 900 GDD10 reference and the diagnostic in-sample 5th percentile of mapped European rice area (1076 GDD10)."),
     "tradeoff": ("Fig3_CANDIDATE_AREA_OMISSION_TRADEOFF", "Trade-off between candidate European incumbent arable area retained for next-stage assessment and omitted mapped MapSPAM rice harvested area across thresholds (0–1800 GDD10). Orange points denote named empirical references in Table 2. Candidate area is Stage 1 screening output, not operationally feasible land; this is not a receiver-operating-characteristic curve because non-rice cropland is not a verified biophysical negative."),
     "geo": ("Fig4_RICE_AREA_OMISSION_GEOGRAPHY", f"Geography of mapped MapSPAM 2010 European rice harvested area by 5′ cell GDD10, showing where rice area is omitted at T* = {N['T_star']}, 900 and 1100 GDD10. Marker area is proportional to rice harvested area. ETRS89-LAEA projection." + MAP_DISCLAIMER),
@@ -577,7 +583,7 @@ tp.save(os.path.join(LUP_DEL, "LUP_TITLE_PAGE.docx"))
 HIGHLIGHTS = [
     f"Empirical reference choice shifts European candidate rice cropland by {N['crop_drop_pp']} pp.",
     f"In Germany, reference construction shifts candidate cropland from {N['de_T']}% to {N['de_900']}%.",
-    f"Grid-resolution changes (2.5' to 10') alter estimates by at most {N['de_res_pp']} pp.",
+    f"Grid-resolution shifts stay <= {N['de_res_pp']} pp vs 5' ({N['de_res_span_pp']} pp across 2.5'-10').",
     f"MapSPAM and French RPG records cannot resolve thresholds (0-{N['om_900']}% omission).",
     f"Irrigation screening cuts European candidate cropland from {N['pct_T']}% to {N['pct_aei']}%.",
 ]
@@ -593,10 +599,14 @@ for b in HIGHLIGHTS:
     p.add_run(b)
 hl.save(os.path.join(LUP_DEL, "LUP_HIGHLIGHTS.docx"))
 
-# 4. Build LUP_DECLARATIONS.docx
+# 4. Build LUP_DECLARATIONS.docx (Reference draft; official COI file must be generated via Elsevier Declarations Tool)
 dec = base_doc(line_numbers=False, double_space=False)
 p = dec.add_paragraph(style="Title")
-p.add_run("Declarations of Interest and Mandatory Statements")
+p.add_run("Declarations of Interest and Mandatory Statements (Author Reference Draft)")
+p_note = dec.add_paragraph()
+r_note = p_note.add_run("Author action required prior to upload: ")
+r_note.bold = True
+p_note.add_run("Per Land Use Policy's Guide for Authors, the official Declaration of Competing Interest Word file uploaded to Editorial Manager must be generated using Elsevier's online Declarations Tool (https://declarations.elsevier.com/). This document serves as a reference draft of all mandatory statements.")
 for heading, body in [
     ("Declaration of competing interest", "The author declares that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."),
     ("Funding", "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors."),
@@ -620,7 +630,7 @@ for para in [
     "Dear Co-Editors-in-Chief,",
     f"Please find enclosed our Regular Paper manuscript entitled “Reference-dependent uncertainty in agricultural land-use conversion assessment: Evidence from rice cultivation-system transfer in Europe” for consideration for publication in Land Use Policy under the subscription (non-open-access) publishing route.",
     f"Spatial suitability assessments are routinely used to screen candidate agricultural land for crop diversification, land-use conversion and climate adaptation. However, when planners evaluate a cultivation system outside its existing regional footprint, empirical reference thresholds must be transferred across regions. Using rice cultivation-system transfer from Hokkaido, Japan to {N['inc_Mha']} Mha of European incumbent arable cropland across 40 countries, this study quantifies how strongly empirical reference construction alters land-use conversion screening relative to spatial resolution, tests whether global crop maps (MapSPAM) or independent national parcel registries (French RPG 2010–2024) can resolve threshold ambiguity, and evaluates how a non-compensatory irrigation-infrastructure screen (GMIA AEI ≥ 10%) reshapes candidate land.",
-    f"Three findings speak directly to Land Use Policy's readership of land-use planners, agricultural economists and policy analysts. First, switching between two defensible empirical references (grid-calibrated T* = {N['T_star']} GDD10 versus point-derived 900 GDD10) alters European candidate cropland by {N['crop_drop_pp']} percentage points ({N['ref_only_Mha']} Mha; Jaccard = {N['jac_900']}) and reverses Germany's estimate from {N['de_T']}% to {N['de_900']}%, whereas changing grid resolution across 2.5′, 5′ and 10′ alters estimates by at most {N['de_res_pp']} percentage points. Second, positive-only crop records fail to resolve this ambiguity: European MapSPAM rice omission shifts only from {N['om_T']}% to {N['om_900']}%, and independent French RPG parcel records show 0% omission at {N['T_star']} GDD10 and ≤ {N['rpg_om_max']}% at 900–1100 GDD10 because current cultivation concentrates in warm Mediterranean basins far from the temperate margin. Third, adding a non-compensatory irrigation-infrastructure constraint contracts European candidate cropland from {N['pct_T']}% to {N['pct_aei']}%, underscoring the boundary between Stage 1–2 spatial screening and Stage 3–4 operational feasibility and policy choice.",
+    f"Three findings speak directly to Land Use Policy's readership of land-use planners, agricultural economists and policy analysts. First, switching between two defensible empirical references (grid-calibrated T* = {N['T_star']} GDD10 versus point-derived 900 GDD10) alters European candidate cropland by {N['crop_drop_pp']} percentage points ({N['ref_only_Mha']} Mha; Jaccard = {N['jac_900']}) and reverses Germany's estimate from {N['de_T']}% to {N['de_900']}%, whereas recalibrating across 2.5′, 5′ and 10′ alters estimates by at most {N['de_res_pp']} percentage points relative to the 5′ primary grid ({N['de_res_span_pp']} percentage points across 2.5′–10′). Second, positive-only crop records fail to resolve this ambiguity: European MapSPAM rice omission shifts only from {N['om_T']}% to {N['om_900']}%, and independent French RPG parcel records show 0% omission at {N['T_star']} GDD10 and ≤ {N['rpg_om_max']}% at 900–1100 GDD10 because current cultivation concentrates in warm Mediterranean basins far from the temperate margin. Third, adding a non-compensatory irrigation-infrastructure constraint contracts European candidate cropland from {N['pct_T']}% to {N['pct_aei']}%, underscoring the boundary between Stage 1–2 spatial screening and Stage 3–4 operational feasibility and policy choice.",
     "We confirm that this manuscript is original, has not been published previously, and is not under consideration for publication elsewhere. The author declares no competing financial or personal interests. The submission complies fully with Land Use Policy's double-anonymized peer-review requirements: author identity, affiliation, ORCID and self-identifying repository URLs are separated onto the Title Page and removed from the anonymized manuscript and its file metadata. All analysis code and derived canonical outputs are archived in our public repository (provided on the Title Page), and generative AI assistance is transparently disclosed immediately before the References.",
     f"Thank you for your time and consideration.\n\nSincerely,\n\n{AUTHOR}\n{AFFIL}\nORCID: https://orcid.org/{ORCID}\nE-mail: {EMAIL}",
 ]:

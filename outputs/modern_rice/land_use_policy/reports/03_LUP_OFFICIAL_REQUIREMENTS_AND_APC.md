@@ -37,6 +37,6 @@
 | Research Data (Option C) | Deposit research data in relevant repository and provide link at submission, or state reasons if unavailable | Public GitHub repository (`https://github.com/bougtoir/more-rice`) on Title Page and final manuscript; anonymized placeholder in double-blind file; GMIA/RPG redistribution restrictions explicitly stated |
 | CRediT author contributions | Required for research articles | Included (single author: Tatsuki Onishi — all applicable CRediT roles) |
 | Funding | State funding sources or use exact Elsevier unfunded sentence | *"This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors."* |
-| Competing interests | Required as separate declaration file | Included in `LUP_DECLARATIONS.docx` and Title Page |
+| Competing interests | Required as separate `.docx` generated via Elsevier Declarations Tool (`https://declarations.elsevier.com/`) | Reference draft in `LUP_DECLARATIONS.docx`; author must generate official file via Elsevier tool before upload |
 | Generative AI disclosure | Separate section immediately before References using Elsevier template wording | Included verbatim naming Devin (Cognition AI) with author responsibility statement |
 | Ethics approval | State if applicable | Not applicable (secondary public geospatial data only) |

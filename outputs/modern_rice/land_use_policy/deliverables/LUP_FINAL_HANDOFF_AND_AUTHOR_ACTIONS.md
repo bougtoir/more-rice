@@ -1,23 +1,11 @@
-# Final Handoff & Author Action Checklist (*Land Use Policy*)
+# Final Author Handoff & Remaining Actions — *Land Use Policy*
 
-## Status Summary
-- **Final Gate:** `SCIENTIFICALLY READY — AUTHOR ACTIONS PENDING`
-- **Public Sync:** `PUBLIC SYNC PENDING` ([PR #5](https://github.com/bougtoir/more-rice/pull/5) unmerged; no merge, submission, or payment executed).
-- **Publishing Route:** Subscription (non-Open-Access; **USD 0** publication fee; optional Gold OA APC is USD 4,200 excl. taxes — do NOT select OA unless intended).
+## Current Status
+- **`SCIENTIFICALLY READY — AUTHOR ACTIONS PENDING`**
+- **`PUBLIC MAIN VERIFIED`** (`main` `1ba39bd8bdf66543bc1773f3133798f2eb7c83b5` via merged [PR #5](https://github.com/bougtoir/more-rice/pull/5))
 
-## Step-by-Step Author Actions Prior to Submission
-1. **Contact Information:** Replace `[corresponding e-mail to be entered by the author]` and `[full institutional postal address to be entered by the author]` in:
-   - `LUP_TITLE_PAGE.docx`
-   - `LUP_MANUSCRIPT_FINAL.docx`
-   - `LUP_COVER_LETTER_FINAL.docx`
-2. **Official Competing-Interest Declaration:** Visit `https://declarations.elsevier.com/`, generate Elsevier's official COI `.docx`, and upload that official file (use `LUP_DECLARATIONS.docx` only as a reference draft).
-3. **Optional Spot-Check of 7 Paywalled LUP Citations:** See `LUP_REFERENCE_AND_CITATION_ECOLOGY_AUDIT.md` for the 7 LUP articles verified at metadata level only via public APIs.
-4. **PR Merge & Public-Main Sync:** Review `LUP_FINAL_PR_MERGE_RECOMMENDATION.md`, authorize merge of PR #4 (optional EM&A archival record) and PR #5, and execute the post-merge public-`main` clean-clone verification.
-5. **Editorial Manager Upload (Double-Anonymized Review):**
-   - Manuscript file: `LUP_ANONYMIZED_MANUSCRIPT.docx` (verified 0 author/ORCID/repo leaks)
-   - Title Page: `LUP_TITLE_PAGE.docx`
-   - Highlights: `LUP_HIGHLIGHTS.docx` (5 bullets, max 81/85 chars)
-   - Cover Letter: `LUP_COVER_LETTER_FINAL.docx` (single-author `I`/`my`, signed `Onishi Tatsuki`)
-   - Declaration of Interest: Official Elsevier Declarations Tool `.docx`
-   - Figures: Individual files `Fig1`–`Fig6` from `LUP_FINAL_SUBMISSION_PACKAGE.zip` (`figures/`)
-   - Route: **Subscription (USD 0)**
+## Author Actions Required Before Editorial Manager Upload
+1. **Enter personal contact details:** Replace `[corresponding e-mail to be entered by the author]` and `[full institutional postal address to be entered by the author]` in `LUP_TITLE_PAGE.docx`, `LUP_MANUSCRIPT_FINAL.docx`, and `LUP_COVER_LETTER_FINAL.docx`.
+2. **Generate official Elsevier Competing Interests `.docx`:** Use `https://declarations.elsevier.com/` to generate the official submission declaration file (`LUP_DECLARATIONS_REFERENCE_DRAFT.docx` is provided strictly as an author reference draft).
+3. **Review and decide on follow-up closure PR:** Review the post-merge minor editorial consistency & closure PR (author-name unification to `Onishi Tatsuki`, mathematical non-increase clarification, `Huang et al., 2026` citation scope tightening, and post-merge reproducibility records) and merge only if approved.
+4. **Upload via Subscription (USD 0) route:** Submit `LUP_ANONYMIZED_MANUSCRIPT_FINAL.docx`, `LUP_TITLE_PAGE.docx`, `LUP_COVER_LETTER_FINAL.docx`, `LUP_HIGHLIGHTS.docx`, separate figures (`figures/Fig1..Fig6.png`) and tables (`tables/Table1..Table4.csv`), plus the official Elsevier Declarations `.docx` in Editorial Manager under the **Subscription (non-OA, USD 0)** route.

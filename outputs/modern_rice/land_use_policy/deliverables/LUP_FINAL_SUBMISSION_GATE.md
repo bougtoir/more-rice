@@ -1,12 +1,13 @@
-# Final Submission Gate (*Land Use Policy*)
+# Final Submission Gate — *Land Use Policy* (Post-Merge Final Closure)
 
-- **Overall Gate Verdict:** `SCIENTIFICALLY READY — AUTHOR ACTIONS PENDING`
-- **Public Repository Synchronization Status:** `PUBLIC SYNC PENDING` (PR #5 is open and unmerged; post-merge public-`main` reproducibility audit remains required after the author authorizes and completes merge).
-- **Acceptance Guarantee:** None. Residual editorial risks are documented honestly in `LUP_HOSTILE_EDITORIAL_REVIEW.md`.
-- **Fallback Policy:** Do NOT start any revision or simultaneous submission to *Regional Environmental Change* until *Land Use Policy* renders an editorial decision.
+## Overall Status
+- **Scientific & Submission Readiness:** **`SCIENTIFICALLY READY — AUTHOR ACTIONS PENDING`**
+- **Repository Synchronization:** **`PUBLIC MAIN VERIFIED`** (PR #5 merged into `main` at `1ba39bd8bdf66543bc1773f3133798f2eb7c83b5`; verified on an isolated anonymous clean clone with 78/78 raw-ledger SHA-256 matches, full raw-data regeneration via `ema_threshold_sweep.py` with 0 diff, 24/24 core KAT, 26/26 RPG KAT, and byte-identical `LUP_MANUSCRIPT_VALUES.json`).
+- **Follow-Up Closure PR:** A minor editorial-consistency & post-merge closure PR (unifying author name `Onishi Tatsuki`, clarifying set-intersection mathematical non-increase, tightening `Huang et al., 2026` citation scope, and adding post-merge audit records & `_FINISHED` archives) is opened on a new branch without modifying any frozen scientific result. Merge remains subject to explicit author approval.
 
-## Mandatory Author Actions Before Editorial Manager Upload
-1. Enter corresponding e-mail address and institutional postal address in `LUP_TITLE_PAGE.docx`, `LUP_MANUSCRIPT_FINAL.docx`, and `LUP_COVER_LETTER_FINAL.docx`.
-2. Generate the official Declaration of Competing Interest `.docx` using Elsevier's online Declarations Tool (`https://declarations.elsevier.com/`); treat `LUP_DECLARATIONS.docx` strictly as a reference draft.
-3. Review and decide on merging [PR #5](https://github.com/bougtoir/more-rice/pull/5) (and independently [PR #4](https://github.com/bougtoir/more-rice/pull/4)) into `main`, then run post-merge public-`main` reproducibility verification.
-4. Upload `LUP_ANONYMIZED_MANUSCRIPT.docx`, `LUP_TITLE_PAGE.docx`, `LUP_HIGHLIGHTS.docx`, `LUP_COVER_LETTER_FINAL.docx`, the official Elsevier COI `.docx`, and separate high-resolution figure files (`Fig1`–`Fig6`) under the **Subscription (non-OA, USD 0)** route.
+## Gate Checklist
+1. **Target journal & APC-free route:** *Land Use Policy* (Elsevier), Regular Paper, **Subscription (USD 0)** route confirmed. No submission, editor contact, or payment executed.
+2. **Scientific non-regression:** Frozen EM&A and Applied Geography canonical outputs unchanged (0 bytes diff).
+3. **Editorial & anonymization QC:** Abstract 239/250 words; Highlights 5 bullets (max 84/85 chars); 2 native OMML equations; 4 editable tables; 6 figures in first-mention order; 0 hard wraps; 0 anonymization leaks in `LUP_ANONYMIZED_MANUSCRIPT_FINAL.docx`; author name unified to `Onishi Tatsuki`; single-author Cover Letter (`I`/`my`, 0 `we`/`our`).
+4. **Two-tier cryptographic integrity:** Internal manifest (`INTERNAL_FILE_MANIFEST_SHA256.csv`) finalized before ZIP creation; external manifest (`LUP_EXTERNAL_SHA256_MANIFEST.csv`) verifies all 14 final deliverables including `LUP_FINAL_SUBMISSION_PACKAGE_FINISHED.zip` and `LUP_INDEPENDENT_AUDIT_EVIDENCE_PACKAGE_FINISHED.zip` byte-for-byte.
+5. **Prohibited actions respected:** No submission, no editor contact, no payment, no unauthorized merge, no restricted raw data published, no *Regional Environmental Change* retargeting started.

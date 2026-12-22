@@ -1,0 +1,27 @@
+suite,test_id,test_name,result,observed_detail,execution_date_utc
+ema_known_answer_tests.py,1,Candidate share non-increasing in T,PASS,82 thresholds verified monotonically non-increasing,2026-12-22
+ema_known_answer_tests.py,2,Omission share non-decreasing in T,PASS,82 thresholds verified monotonically non-decreasing,2026-12-22
+ema_known_answer_tests.py,3,Combined gate subset of thermal gate (all T),PASS,Verified across all 82 thresholds,2026-12-22
+ema_known_answer_tests.py,4,Boundary T=0: all pass zero omission,PASS,"C(0)=100.0, O(0)=0.0",2026-12-22
+ema_known_answer_tests.py,5,Boundary T>max G: no cropland passes,PASS,"max GDD10=2065; C(1800)=0.3",2026-12-22
+ema_known_answer_tests.py,6,Boundary uses >= (cell with G == T passes),PASS,"g5 >= T implemented in ema_threshold_sweep.py",2026-12-22
+ema_known_answer_tests.py,7,Area weighting differs from raw cell counts,PASS,"area-weighted 92.146% vs unweighted 77.854%",2026-12-22
+ema_known_answer_tests.py,8,Nodata cells without climate data,PASS,"incumbent 0 ha, rice 0 ha excluded",2026-12-22
+ema_known_answer_tests.py,9,Geographic mask exclusions,PASS,"40 European countries; RU/TR/KZ/GE/AZ/AM/CY excluded",2026-12-22
+ema_known_answer_tests.py,10,Denominator 69.7 Mha independent check,PASS,"69,697,892 ha vs AG cascade 69,697,894 ha",2026-12-22
+ema_known_answer_tests.py,11,Thermal pass at T* exact value (no 92.2 regression),PASS,"92.1465% -> 92.1%",2026-12-22
+ema_known_answer_tests.py,12,Thermal + infrastructure share 16.0%,PASS,"16.010%",2026-12-22
+ema_known_answer_tests.py,13,Germany endpoints reproduced from sweep,PASS,"96.572% / 3.233% vs [96.57, 3.23]",2026-12-22
+ema_known_answer_tests.py,14,T* equals AG calibration (589),PASS,"T*=589.0",2026-12-22
+ema_known_answer_tests.py,15,Omission recomputed at 589,PASS,"6,858.0 / 501,075.0 ha = 1.369%",2026-12-22
+ema_known_answer_tests.py,16,Omission recomputed at 900,PASS,"16,138.1 / 501,075.0 ha = 3.221%",2026-12-22
+ema_known_answer_tests.py,17,Legacy 0.87% = incumbent-cell variant,PASS,"0.875% incumbent-cell vs 1.369% all-rice",2026-12-22
+ema_known_answer_tests.py,18,Transition matrix sums to denominator,PASS,"69.699 Mha",2026-12-22
+ema_known_answer_tests.py,19,Nested thresholds (no cell passes 900 and fails T*),PASS,"0.00 ha",2026-12-22
+ema_known_answer_tests.py,20,Jaccard T* vs 900 recomputed,PASS,"0.5962",2026-12-22
+ema_known_answer_tests.py,21,No cell-level bootstrap in scripts,PASS,"deterministic scenario ranges only",2026-12-22
+ema_known_answer_tests.py,22,No hardcoded headline results in EM&A template,PASS,"headline literals: []",2026-12-22
+ema_known_answer_tests.py,23,No hardcoded headline results in EM&A builder,PASS,"0 hardcoded results",2026-12-22
+ema_known_answer_tests.py,24,Water/risk models not retained in narrative,PASS,"retained in AG archive only",2026-12-22
+rpg_known_answer_tests.py,1-26,RPG planar overlay / area-split / nodata / 4-year omission (2010/2015/2020/2024) / MapSPAM France reconciliation,PASS,"26/26 PASS (all RPG 589 omissions = 0.00000; 900 <= 0.00022; France area sum < 0.1%)",2026-12-22
+build_lup_manuscript.py,LUP-1,LUP manuscript canonical assertions (Abstract <= 250w, Highlights <= 85c, 100% citation match, 0 anonymization leaks, 2 OMML eqs, 4 tables, 6 figures),PASS,"Abstract 240/250 words; Highlights max 80/85 chars; 34/34 refs cited; 0 XML leaks",2026-12-22

@@ -1,0 +1,35 @@
+ref_id,citation,year,journal_or_source,doi_or_locator,domain,role_in_manuscript,supported_claim_section,lup_journal
+1,"Azadi et al.",2023,"Environmental Monitoring and Assessment",10.1007/s10661-023-11849-8,Rice land evaluation,Comparative suitability rules,Sec 1 & 4.1,No
+2,"Bagwan & Gavali",2024,"Environmental Monitoring and Assessment",10.1007/s10661-024-12341-7,Spatial resolution,Resolution sensitivity comparator,Sec 1,No
+3,"Bai et al.",2010,"Agronomy Journal",10.2134/agronj2009.0085,Agrometeorology,NASA POWER evaluation,Sec 2.2,No
+4,"Bazkiaee et al.",2024,"Environmental Monitoring and Assessment",10.1007/s10661-024-12811-y,Rice GIS-MCDA,Single-specification rice zoning comparator,Sec 1,No
+5,"Fick & Hijmans",2017,"International Journal of Climatology",10.1002/joc.5086,Climatology,WorldClim 2.1 primary climate data,Sec 2.1 & Table 1,No
+6,"Huang et al.",2026,"Land Use Policy",10.1016/j.landusepol.2026.107924,Farmland governance,Recent 2026 LUP spatial risk zoning,Sec 1 & 4.2,Yes
+7,"IFPRI",2019,"Harvard Dataverse [dataset]",10.7910/DVN/PRFF8V,Global crop maps,MapSPAM 2010 v2.0 dataset,Sec 1 & 2.1 & Table 1,No
+8,"IGN",2026,"IGN Géoplateforme [dataset]",https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_RPG,Administrative parcel registry,French RPG 2010/2015/2020/2024,Sec 1 & 2.5 & Table 1,No
+9,"Jelinski & Wu",1996,"Landscape Ecology",10.1007/BF02447512,Spatial statistics,Modifiable areal unit problem (MAUP),Sec 1,No
+10,"King et al.",2018,"Scientific Reports",10.1038/s41598-018-26321-8,Climate adaptation,Northward agricultural climate shift,Sec 1,No
+11,"Levers et al.",2016,"Land Use Policy",10.1016/j.landusepol.2016.08.013,European agricultural land use,Continental intensity drivers,Sec 1 & 4.3,Yes
+12,"Louhichi et al.",2017,"Land Use Policy",10.1016/j.landusepol.2017.04.010,EU CAP policy,Crop diversification farm response,Sec 1 & 4.3,Yes
+13,"MAFF",2024,"MAFF Japan [dataset]",https://www.maff.go.jp/,Agricultural statistics,Hokkaido rice production context,Sec 2.2,No
+14,"Mahy et al.",2015,"Land Use Policy",10.1016/j.landusepol.2015.01.003,Agricultural policy,Farm-level diversification policy,Sec 1 & 4.3,Yes
+15,"Malone et al.",2015,"PeerJ",10.7717/peerj.1366,Digital land evaluation,Uncertainty in suitability assessment,Sec 1 & 4.1,No
+16,"Murgue et al.",2015,"Land Use Policy",10.1016/j.landusepol.2015.01.011,Water & land planning,Integrated water-agriculture management,Sec 1 & 4.3,Yes
+17,"NASA POWER Project",2025,"NASA LaRC [dataset]",https://power.larc.nasa.gov/,Satellite weather data,Daily point temperature reference,Sec 2.2 & Table 1,No
+18,"Natural Earth",2024,"Natural Earth [dataset]",https://www.naturalearthdata.com/,Administrative boundaries,40-country European study mask,Sec 2.1 & Table 1,No
+19,"Romano et al.",2015,"Land Use Policy",10.1016/j.landusepol.2015.05.013,Rural land-use planning,GIS-MCDA suitability mapping in Italy,Sec 1 & 4.1,Yes
+20,"Sallustio et al.",2018,"Land Use Policy",10.1016/j.landusepol.2018.02.033,Agricultural land planning,Secondary spatial screening in Italy,Sec 1 & 4.1,Yes
+21,"Siebert et al.",2013,"FAO/Univ. Bonn [dataset]",https://www.fao.org/aquastat/en/geospatial-information/global-maps-irrigated-areas/,Irrigation infrastructure,GMIA v5 AEI dataset,Sec 1 & 2.6 & Table 1,No
+22,"Sloat et al.",2020,"Nature Communications",10.1038/s41467-020-15076-4,Climate adaptation,Global crop migration,Sec 1 & 4.4,No
+23,"Snelder et al.",2023,"Environmental Management",10.1007/s00267-022-01764-y,Land-use theory,Suitability not intrinsic parcel property,Sec 1,No
+24,"Tabiri",2026,"Land Use Policy",10.1016/j.landusepol.2026.108214,Irrigation & land optimisation,Recent 2026 LUP secondary-data irrigation study,Sec 1 & 4.3,Yes
+25,"Tan & Fang",2026,"Land Use Policy",10.1016/j.landusepol.2026.108006,Cropland suitability modelling,Recent 2026 LUP gridded suitability allocation,Sec 1 & 4.1,Yes
+26,"Tenerelli & Carver",2012,"Applied Geography",10.1016/j.apgeog.2011.08.013,Spatial uncertainty,Multi-criteria agro-energy uncertainty,Sec 1 & 4.1,No
+27,"Van et al.",2022,"Environmental Monitoring and Assessment",10.1007/s10661-022-10180-y,Rice zoning,Single-specification paddy rice zoning,Sec 1,No
+28,"Vasu et al.",2018,"Land Use Policy",10.1016/j.landusepol.2018.08.007,Agricultural land planning,Comparative suitability evaluation methods,Sec 1 & 4.1,Yes
+29,"Villoria & Liu",2018,"Land Use Policy",10.1016/j.landusepol.2018.04.010,Irrigation & land supply,Spatial irrigation effects on cropland,Sec 1 & 4.3,Yes
+30,"Wang et al.",2024,"Environmental Monitoring and Assessment",10.1007/s10661-024-12534-0,Crop suitability validation,Production consistency check comparator,Sec 1 & 4.2,No
+31,"Xu & Zhang",2013,"Applied Geography",10.1016/j.apgeog.2013.08.005,Spatial sensitivity,Spatially-explicit sensitivity analysis,Sec 1 & 4.1,No
+32,"Yang et al.",2024,"Land Use Policy",10.1016/j.landusepol.2023.107025,Cropland conversion planning,Spatial prioritization framework,Sec 1 & 4.4,Yes
+33,"Yu et al.",2020,"Earth System Science Data",10.5194/essd-12-3545-2020,Global crop maps,MapSPAM 2010 methodology paper,Sec 1 & 2.1 & Table 1,No
+34,"Zabel et al.",2014,"PLoS ONE",10.1371/journal.pone.0107522,Global crop suitability,Global agricultural suitability baseline,Sec 1,No

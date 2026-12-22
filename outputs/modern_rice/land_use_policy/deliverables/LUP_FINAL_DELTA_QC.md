@@ -9,7 +9,7 @@
 
 1. **Exact Numeric Precision & Inequalities (Section 1):**
    - Replaced mathematically false `Jaccard ≥ 0.98` (10′ Europe S4 is `0.9761`; 10′ Germany S4 is `0.9789`) with `approximately 0.98 (0.976–0.984)` in prose and 4-decimal exact Jaccard values (`0.9838`, `0.9761`, `0.9821`, `0.9789`, `0.5962`, `0.0335`) in Table 4 and Results.
-   - Replaced `≤ 0.02%` French RPG omission with exact `≤ 0.022%` (maximum `0.022%` in RPG 2024; centroid count `≤ 0.235%`).
+   - Replaced `≤ 0.02%` French RPG omission with exact `≤ 0.023%` (unrounded cell-level maximum `0.022472%` in `rpg2024_cells.csv`; centroid count `≤ 0.235%`).
    - Replaced mathematically false `≤ 2.4 pp` / `at most 2.4 percentage points` (exact max deviation vs. 5′ is `2.44 pp`) with `up to 2.44 percentage points relative to 5′` and `4.23 percentage points across 2.5′–10′` across Abstract, Highlights, Results, Conclusions, and Cover Letter.
    - Explicitly noted unrounded computation for percentage-point differences: Germany `96.6% vs. 3.2% = 93.3 pp` (`96.57% vs. 3.23%`), Europe Stage 1 `92.1% vs. 54.9% = 37.2 pp` (`92.15% vs. 54.94%`), Europe Stage 1+2 `16.0% vs. 14.2% = 1.8 pp` (`16.01% vs. 14.25%`).
    - Full cross-document ledger saved in `LUP_EXACT_NUMERIC_PRECISION_AUDIT.csv`.

@@ -612,7 +612,7 @@ tp.save(os.path.join(LUP_DEL, "LUP_TITLE_PAGE.docx"))
 
 # 3. Build LUP_HIGHLIGHTS.docx (3-5 bullets, max 85 chars including spaces each!)
 HIGHLIGHTS = [
-    f"Thermal reference choice shifts European four-crop harvested area by {N['crop_drop_pp']} pp.",
+    f"Reference choice shifts eligible share of European 4-crop harvested area by {N['crop_drop_pp']} pp.",
     f"In Germany, distinct estimands shift candidate harvested area from {N['de_T']}% to {N['de_900']}%.",
     f"Grid-resolution shifts reach {N['de_res_pp2']} pp vs 5' ({N['de_res_span_pp2']} pp across 2.5'-10').",
     f"MapSPAM and French RPG records show limited discrimination (0-{N['om_900']}% omission).",

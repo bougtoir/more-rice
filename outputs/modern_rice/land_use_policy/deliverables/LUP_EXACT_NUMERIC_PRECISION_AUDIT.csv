@@ -1,0 +1,21 @@
+metric,canonical_source,unrounded_value,displayed_in_deliverables,precision_and_inequality_audit,status
+Europe incumbent four-crop harvested area,EUROPE_GATE_CASCADE_BY_COUNTRY.csv,69697894.0 ha (69.697894 Mha),69.7 Mha,Rounded 1 decimal; explicitly labeled 4-crop harvested area (not physical farmland),PASS
+Europe Stage 1 thermal pass at T*=589,THRESHOLD_OMISSION_CURVE.csv,92.146000%,92.1% (92.15% unrounded note),Exact rounding,PASS
+Europe Stage 1 thermal pass at 900,THRESHOLD_OMISSION_CURVE.csv,54.935000%,54.9% (54.94% unrounded note),Exact rounding,PASS
+Europe Stage 1 reference difference (589 vs 900),THRESHOLD_OMISSION_CURVE.csv,37.211000 pp,37.2 percentage points,Computed from unrounded values (92.146 - 54.935 = 37.211),PASS
+Europe Stage 1+2 (thermal + AEI>=10%) at T*=589,THRESHOLD_OMISSION_CURVE.csv,16.010000%,16.0% (16.01% unrounded note),Cell-level AEI>=10% indicator,PASS
+Europe Stage 1+2 (thermal + AEI>=10%) at 900,THRESHOLD_OMISSION_CURVE.csv,14.250000%,14.2% (14.25% unrounded note),Cell-level AEI>=10% indicator,PASS
+Europe Stage 1+2 reference difference (589 vs 900),THRESHOLD_OMISSION_CURVE.csv,1.760000 pp,1.8 percentage points,Computed from unrounded values (16.010 - 14.250 = 1.760),PASS
+Germany thermal pass at T*=589,THRESHOLD_OMISSION_CURVE.csv,96.572000%,96.6% (96.57% unrounded note),Exact rounding,PASS
+Germany thermal pass at 900,THRESHOLD_OMISSION_CURVE.csv,3.233000%,3.2% (3.23% unrounded note),Exact rounding,PASS
+Germany thermal pass at 903 (unrounded POWER),THRESHOLD_OMISSION_CURVE.csv,3.100000%,3.1%,Matches Fig. 1a bar 1,PASS
+Germany reference difference (589 vs 900),THRESHOLD_OMISSION_CURVE.csv,93.339000 pp,93.3 percentage points,Explicitly noted as computed from unrounded values (96.572 - 3.233 = 93.339),PASS
+Germany resolution max abs dev vs 5m,GERMANY_THERMAL_CONTRAST_DECOMPOSITION.csv,2.440000 pp,up to 2.44 percentage points,Removed false <=2.4 pp inequality (2.44 > 2.4),PASS
+Germany resolution full 2.5m-10m span,GERMANY_THERMAL_CONTRAST_DECOMPOSITION.csv,4.230000 pp,4.23 percentage points,Exact 98.36 - 94.13 = 4.23 pp reported alongside vs-5m deviation,PASS
+Europe Jaccard S0 vs S1 (900),CLASSIFICATION_STABILITY_PAIRS.csv,0.5962,"0.60 (Abstract) / 0.5962 (Main text, Table 4, Cover Letter)",Table 4 shows 4 decimals,PASS
+Europe Jaccard S0 vs S3 (2.5m) & S4 (10m),CLASSIFICATION_STABILITY_PAIRS.csv,"0.9838 (2.5m), 0.9761 (10m)","approximately 0.98 (0.976-0.984); Table 4: 0.9838, 0.9761",Removed false >=0.98 inequality (0.9761 < 0.98),PASS
+Germany Jaccard S0 vs S3 (2.5m) & S4 (10m),CLASSIFICATION_STABILITY_PAIRS.csv,"0.9821 (2.5m), 0.9789 (10m)",0.9821 and 0.9789 (Main text & Table 4),Exact 4-decimal reporting,PASS
+Europe MapSPAM rice omission at 589 & 900,THRESHOLD_OMISSION_CURVE.csv,"1.369000%, 3.221000%",1.37% and 3.22%,Exact 2-decimal rounding,PASS
+French RPG rice omission at 589 (all 4 yrs),RPG_RICE_PARCEL_VALIDATION.csv,0.000000%,0% / 0.00%,"Exact zero across 2010, 2015, 2020, 2024",PASS
+French RPG rice omission max at 900-1100 (area),RPG_RICE_PARCEL_VALIDATION.csv,0.022000%,<= 0.022% (max 0.022% in RPG 2024),Removed false <=0.02% inequality (0.022 > 0.02),PASS
+French RPG rice omission max at 900-1100 (centroid),RPG_RICE_PARCEL_VALIDATION.csv,0.235000%,<= 0.235%,Exact 3-decimal upper bound,PASS
